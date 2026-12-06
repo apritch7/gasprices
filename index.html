@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tennessee Statewide Average</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page">
+    <section class="board" aria-label="Tennessee statewide average price per gallon">
+      <h1>Tennessee statewide average<br>price per gallon</h1>
+      <div class="price-rows">
+        <div class="price-row">
+          <div class="grade">Regular</div>
+          <div class="digits" data-grade="regular">
+            <div class="digit"></div>
+            <div class="digit"></div>
+            <div class="dot" aria-hidden="true">.</div>
+            <div class="digit"></div>
+            <div class="digit"></div>
+          </div>
+        </div>
+        <div class="price-row">
+          <div class="grade">Midgrade</div>
+          <div class="digits" data-grade="midgrade">
+            <div class="digit"></div>
+            <div class="digit"></div>
+            <div class="dot" aria-hidden="true">.</div>
+            <div class="digit"></div>
+            <div class="digit"></div>
+          </div>
+        </div>
+        <div class="price-row">
+          <div class="grade">Premium</div>
+          <div class="digits" data-grade="premium">
+            <div class="digit"></div>
+            <div class="digit"></div>
+            <div class="dot" aria-hidden="true">.</div>
+            <div class="digit"></div>
+            <div class="digit"></div>
+          </div>
+        </div>
+      </div>
+      <p class="sr-only" id="price-live" aria-live="polite"></p>
+    </section>
+
+    <aside class="panel">
+      <section class="scenarios" aria-labelledby="what-heading">
+        <h2 id="what-heading">What happened?</h2>
+        <div id="scenario-list" class="scenario-list" role="group" aria-label="Price scenarios"></div>
+      </section>
+
+      <div class="panel-space" aria-hidden="true"></div>
+
+      <section class="info" aria-labelledby="info-kicker">
+        <div class="info-top">
+          <h2 id="info-kicker">Latest AAA average</h2>
+          <button type="button" id="refresh">Refresh</button>
+        </div>
+        <h3 id="info-title">Tennessee statewide average</h3>
+        <p id="info-date" class="info-date">November 23, 2026</p>
+        <p id="info-copy" class="info-copy"></p>
+        <p class="link-row">
+          <a href="https://gasprices.aaa.com/?state=TN" target="_blank" rel="noopener noreferrer">AAA fuel prices</a>
+        </p>
+
+        <form id="editor" class="editor" hidden>
+          <p class="editor-note">This page cannot read AAA from a file opened on your computer. Copy Tennessee’s regular, midgrade, and premium statewide averages from AAA, then apply them. Until you do, the board keeps the stored reference and shows its date.</p>
+          <div class="editor-grid">
+            <label>Regular <input id="edit-regular" type="number" min="0" max="99.99" step="0.01" required></label>
+            <label>Midgrade <input id="edit-midgrade" type="number" min="0" max="99.99" step="0.01" required></label>
+            <label>Premium <input id="edit-premium" type="number" min="0" max="99.99" step="0.01" required></label>
+            <label>As of <input id="edit-date" type="text" maxlength="40" required></label>
+          </div>
+          <button type="submit">Apply stored prices</button>
+        </form>
+
+        <h2 class="fill-heading">The cost of filling up</h2>
+        <div id="fuel-types" class="fuel-types" role="group" aria-label="Fuel type"></div>
+        <p class="gallons"><strong id="gallon-readout">15</strong> <span>gal</span></p>
+        <input id="tank" type="range" min="5" max="40" value="15" aria-label="Tank size in gallons">
+        <p id="calculation" class="calculation"></p>
+        <p id="total" class="total" aria-live="polite"></p>
+      </section>
+    </aside>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
